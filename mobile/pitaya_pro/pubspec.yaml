@@ -1,0 +1,36 @@
+name: pitaya_pro
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management - matches the architecture used in the mobile team's other
+  # Pitaya Pro prototype (DipeshCdu/pitayapro) for consistency.
+  flutter_riverpod: ^2.5.1
+
+  # Declarative routing with auth-aware redirects (see core/router/app_router.dart).
+  go_router: ^14.2.0
+
+  # Talks to the PitayaPro.Api backend (https://pitaya-pro.onrender.com).
+  http: ^1.2.2
+
+  # Access/refresh tokens are stored here, not in SharedPreferences - this is the
+  # platform keychain/keystore, so they're not readable by other apps or plain files.
+  flutter_secure_storage: ^9.2.2
+
+  cupertino_icons: ^1.0.8
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

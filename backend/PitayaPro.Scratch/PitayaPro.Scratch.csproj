@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pitaya Pro "scratch" user simulator. NOT part of the shipped app: it registers a fake user through the
+    real API, then fills every table so you can test against Neon. Fake data only (Risk 3).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitayaPro.Core\PitayaPro.Core.csproj" />
+    <ProjectReference Include="..\PitayaPro.Infrastructure\PitayaPro.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

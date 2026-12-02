@@ -1,0 +1,33 @@
+services:
+  # ASP.NET Core API Service
+  # No database container for now: without a connection string the API uses an in-memory
+  # database, so registered users disappear when the container restarts. When the real
+  # PostgreSQL work lands, add the db service back and set ConnectionStrings__DefaultConnection
+  # (the old db service is in git history: see the "Add Docker Compose setup" commit).
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pitayapro_api
+    ports:
+      - "8080:8080" # Maps localhost:8080 to the container
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Database. Value comes from a local .env file (see .env.example) - never commit a real one here.
+      - ConnectionStrings__DefaultConnection=${DATABASE_CONNECTION_STRING:-}
+      # Required. Signing key for login tokens; the API refuses to start without it.
+      - Jwt__Key=${JWT_KEY:?Set JWT_KEY in .env (copy .env.example)}
+      # Run pending migrations on startup. Defaults to true; set false when the database's migrations
+      # were applied by another tool (e.g. the shared Neon database).
+      - Database__MigrateOnStartup=${DATABASE_MIGRATE_ON_STARTUP:-true}
+      # Resend email (takes priority over SMTP when RESEND_API_KEY is set).
+      - Resend__ApiKey=${RESEND_API_KEY:-}
+      - Resend__FromAddress=${RESEND_FROM_ADDRESS:-onboarding@resend.dev}
+      # Email (forgot-password). Values come from a local .env file (see .env.example).
+      # Leave EMAIL_HOST empty and emails are just written to the API logs.
+      - Email__Host=${EMAIL_HOST:-}
+      - Email__Port=${EMAIL_PORT:-587}
+      - Email__Security=${EMAIL_SECURITY:-StartTls}
+      - Email__Username=${EMAIL_USERNAME:-}
+      - Email__Password=${EMAIL_PASSWORD:-}
+      - Email__FromAddress=${EMAIL_FROM_ADDRESS:-}

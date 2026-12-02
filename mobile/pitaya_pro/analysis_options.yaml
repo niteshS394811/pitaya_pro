@@ -1,0 +1,17 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+
+linter:
+  rules:
+    # AuthRepository takes named constructor params (apiClient:, tokenStorage:)
+    # rather than this._apiClient/this._tokenStorage on purpose, so the call
+    # site reads AuthRepository(apiClient: ...) instead of exposing the
+    # private field names as the public parameter labels.
+    prefer_initializing_formals: false

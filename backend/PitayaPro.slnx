@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PitayaPro.Api/PitayaPro.Api.csproj" />
+  <Project Path="PitayaPro.Core/PitayaPro.Core.csproj" />
+  <Project Path="PitayaPro.Infrastructure/PitayaPro.Infrastructure.csproj" />
+  <Project Path="PitayaPro.Tests/PitayaPro.Tests.csproj" />
+</Solution>
